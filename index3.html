@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GRUPO INTEGRAL DE PROYECTOS Y CONSTRUCCIONES - Consultoría e Ingeniería Estructural en Oaxaca desde 1999">
+    <title>GRUPO INTEGRAL DE PROYECTOS Y CONSTRUCCIONES</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Animaciones CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            color: #333;
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            background-color: var(--primary-color) !important;
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            margin-right: 1rem;
+        }
+        
+        .navbar-brand img {
+            height: 60px;
+            transition: transform 0.3s ease;
+        }
+        
+        .navbar-brand:hover img {
+            transform: scale(1.05);
+        }
+        
+        .navbar-brand span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            margin-left: 10px;
+            line-height: 1.2;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: white;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            transform: scaleX(1);
+        }
+        
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            max-height: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 51, 102, 0.7));
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background-color: #c0392b;
+        }
+        
+        /* SERVICIOS */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        /* NOSOTROS */
+        .about {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.5s ease;
+        }
+        
+        .about-img:hover {
+            transform: scale(1.03);
+        }
+        
+        .experience-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        
+        /* CONTACTO */
+        .contact-form .form-control {
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(0, 51, 102, 0.25);
+        }
+        
+        .contact-info {
+            background: var(--light-color);
+            border-radius: 10px;
+            padding: 2rem;
+            height: 100%;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+            min-width: 30px;
+        }
+        
+        /* FOOTER */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            position: relative;
+        }
+        
+        .footer-logo {
+            height: 80px;
+            margin-bottom: 1rem;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.25rem;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+            background: var(--secondary-color);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        
+        .footer-link {
+            color: rgba(255,255,255,0.8);
+            margin: 0 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: white;
+        }
+        
+        .copyright {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* Animaciones */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .navbar-brand span {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                height: 80vh;
+                min-height: 500px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .navbar-brand span {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="LOGO-AZUL-CON-LETRAS.png" alt="Grupo Integral de Proyectos y Construcciones - Logo">
+            <span>GRUPO INTEGRAL DE PROYECTOS<br>Y CONSTRUCCIONES</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <h1 class="animate__animated animate__fadeInDown">Soluciones Seguras y Eficientes para tus Proyectos</h1>
+        <p class="animate__animated animate__fadeIn animate__delay-1s">Expertos en diseño estructural, supervisión de obra y consultoría técnica con más de 25 años de experiencia en el estado de Oaxaca.</p>
+        <div class="animate__animated animate__fadeInUp animate__delay-2s">
+            <a href="#contacto" class="hero-btn btn">Contactar Ahora</a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="py-5" id="servicios">
+    <div class="container py-5">
+        <h2 class="text-center section-title animate__animated animate__fadeInUp">Nuestros Servicios</h2>
+        <div class="row g-4 mt-4">
+            <div class="col-md-4 animate__animated animate__fadeIn">
+                <div class="card">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <h5 class="card-title">Diseño Estructural</h5>
+                        <p class="card-text">Proyectos estructurales para edificaciones seguras y eficientes. Utilizamos las últimas tecnologías y metodologías para garantizar resultados óptimos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeIn" style="animation-delay: 0.2s;">
+                <div class="card">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon">
+                            <i class="bi bi-clipboard-check"></i>
+                        </div>
+                        <h5 class="card-title">Supervisión de Obra</h5>
+                        <p class="card-text">Control y seguimiento en todas las etapas de la construcción. Garantizamos el cumplimiento de normativas y estándares de calidad.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeIn" style="animation-delay: 0.4s;">
+                <div class="card">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon">
+                            <i class="bi bi-gear"></i>
+                        </div>
+                        <h5 class="card-title">Consultoría Técnica</h5>
+                        <p class="card-text">Asesoría especializada para optimizar recursos y seguridad. Soluciones personalizadas para cada proyecto y necesidad específica.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Servicios adicionales -->
+            <div class="col-md-4 animate__animated animate__fadeIn" style="animation-delay: 0.2s;">
+                <div class="card">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon">
+                            <i class="bi bi-house-check"></i>
+                        </div>
+                        <h5 class="card-title">Evaluación Estructural</h5>
+                        <p class="card-text">Diagnóstico y análisis de estructuras existentes para determinar su seguridad y proponer mejoras.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeIn" style="animation-delay: 0.4s;">
+                <div class="card">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon">
+                            <i class="bi bi-safe"></i>
+                        </div>
+                        <h5 class="card-title">Refuerzo Estructural</h5>
+                        <p class="card-text">Soluciones para mejorar la capacidad de estructuras existentes ante nuevas exigencias o daños.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeIn" style="animation-delay: 0.6s;">
+                <div class="card">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon">
+                            <i class="bi bi-clipboard-data"></i>
+                        </div>
+                        <h5 class="card-title">Gestión de Proyectos</h5>
+                        <p class="card-text">Planificación, ejecución y control de proyectos de construcción desde inicio a fin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="py-5 bg-light" id="nosotros">
+    <div class="container py-5">
+        <h2 class="text-center section-title animate__animated animate__fadeInUp">Sobre Nosotros</h2>
+        <div class="row align-items-center mt-5">
+            <div class="col-lg-6 mb-5 mb-lg-0 position-relative animate__animated animate__fadeInLeft">
+                <div class="experience-badge animate__animated animate__pulse animate__infinite animate__slower">
+                    <span>25+</span>
+                    <div class="small">Años</div>
+                </div>
+                <img src="Trabajando.jpg" alt="Equipo de construcción trabajando en proyecto" class="img-fluid about-img">
+            </div>
+            <div class="col-lg-6 animate__animated animate__fadeInRight">
+                <h3 class="mb-4 text-primary">Expertos en Ingeniería Estructural</h3>
+                <p>Grupo Integral de Proyectos y Construcciones es una empresa pionera en cálculo estructural en el estado de Oaxaca desde 1999. Con más de 25 años de experiencia, hemos desarrollado un amplio portafolio de proyectos exitosos en el sector público y privado.</p>
+                <p>Nuestro equipo está formado por ingenieros civiles altamente capacitados, especializados en estructuras, con certificaciones nacionales e internacionales. Combinamos experiencia técnica con un enfoque innovador para ofrecer soluciones óptimas a cada desafío constructivo.</p>
+                <p class="mb-4">Nuestro compromiso es garantizar la seguridad, funcionalidad y eficiencia en cada obra que desarrollamos, cumpliendo con los más altos estándares de calidad y normativas vigentes.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                            <span>Certificación en diseño sismorresistente</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                            <span>Diseños acorde a la ultima normatividad</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                            <span>Garantia de calidad en trabajos realizados</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                            <span>Supervisión de obra certificada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="py-5" id="proyectos">
+    <div class="container py-5">
+        <h2 class="text-center section-title animate__animated animate__fadeInUp">Proyectos Destacados</h2>
+        <p class="text-center mb-5 animate__animated animate__fadeIn">Algunos de nuestros trabajos más representativos en el estado de Oaxaca</p>
+        
+        <div class="row g-4">
+            <div class="col-md-4 animate__animated animate__fadeInUp">
+                <div class="card">
+                    <img src="Soledad.png" alt="Iglesia de la Virgen de la Soledad" height="250">
+                    <div class="card-body">
+                        <h5 class="card-title">Templo de nuestra señora de la Virgen de la Soledad</h5>
+                        <p class="card-text">Diseño estructural y supervisión de la Iglesia de la Virgen de la Soledad</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                <div class="card">
+                    <img src="Seneca.jpg" class="card-img-top" alt="Edificio SENECA" height="250">
+                    <div class="card-body">
+                        <h5 class="card-title">Edificio SENECA</h5>
+                        <p class="card-text">Ingeniería estructural para edificio de 6 niveles</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                <div class="card">
+                    <img src="Silos.jpg" class="card-img-top" alt="Conjunto Habitencial" height="250">
+                    <div class="card-body">
+                        <h5 class="card-title">Silos Arriaga Chiapas</h5>
+                        <p class="card-text">Reforzamiento estructural de Silos de más de 40 m de altura</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="#contacto" class="btn btn-outline-primary btn-lg">Solicitar Portafolio Completo</a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="py-5 bg-light" id="contacto">
+    <div class="container py-5">
+        <h2 class="text-center section-title animate__animated animate__fadeInUp">Contáctanos</h2>
+        <p class="text-center mb-5 animate__animated animate__fadeIn">Estamos listos para comenzar tu próximo proyecto</p>
+        
+        <div class="row g-5">
+            <div class="col-lg-6 animate__animated animate__fadeInLeft">
+                <div class="contact-info">
+                    <h4 class="mb-4 text-primary">Información de Contacto</h4>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div>
+                            <h5>Dirección</h5>
+                            <p>Primera privada 13 de septiembre #107 Colonia Vicente Suárez, Oaxaca de Juárez, Oaxaca</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+                        <div>
+                            <h5>Teléfono</h5>
+                            <p>+52 (951) 508 1309</p>
+                            <p>+52 (951) 688 8421</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <div>
+                            <h5>Email</h5>
+                            <p>rolandogip@hotmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div>
+                            <h5>Horario</h5>
+                            <p>Lunes a Viernes: 9:00 AM - 18:00 PM<br>Sábados: 10:00 AM - 13:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <a href="https://wa.me/529515081309" target="_blank" class="btn btn-success me-2">
+                            <i class="bi bi-whatsapp me-1"></i> WhatsApp
+                        </a>
+                        <a href="tel:+529515081309" class="btn btn-primary">
+                            <i class="bi bi-telephone me-1"></i> Llamar Ahora
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 animate__animated animate__fadeInRight">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="mb-4 text-primary">Envíanos un Mensaje</h4>
+                        <form action="https://formspree.io/f/TU-CODIGO-AQUI" method="POST">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" name="nombre" placeholder="Nombre" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="email" class="form-control" name="correo" placeholder="Correo" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" name="asunto" placeholder="Asunto" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="tel" class="form-control" name="telefono" placeholder="Teléfono" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" name="mensaje" rows="5" placeholder="Mensaje" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2">Enviar Mensaje</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4 mb-lg-0 text-center text-lg-start">
+                <img src="LOGO-AZUL-CON-LETRAS.png" alt="Grupo Integral de Proyectos y Construcciones - Logo" class="footer-logo">
+                <p>Soluciones estructurales seguras y eficientes para proyectos de construcción en Oaxaca y todo México.</p>
+            </div>
+            <div class="col-lg-4 mb-4 mb-lg-0 text-center">
+                <h5 class="mb-3">Enlaces Rápidos</h5>
+                <div class="footer-links">
+                    <a href="#inicio" class="footer-link">Inicio</a>
+                    <a href="#servicios" class="footer-link">Servicios</a>
+                    <a href="#nosotros" class="footer-link">Nosotros</a>
+                    <a href="#proyectos" class="footer-link">Proyectos</a>
+                    <a href="#contacto" class="footer-link">Contacto</a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end">
+                <h5 class="mb-3">Síguenos</h5>
+                <div class="d-flex justify-content-center justify-content-lg-end">
+                    <a href="https://wa.me/529515081309" target="_blank" class="social-icon">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+                    <a href="https://www.instagram.com/proyectosestructuralesgipc/" target="_blank" class="social-icon">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=100068001763169" target="_blank" class="social-icon">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright text-center">
+            <p>&copy; <span id="current-year"></span> GRUPO INTEGRAL DE PROYECTOS Y CONSTRUCCIONES | Todos los derechos reservados</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Actualizar año en el footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    
+    // Cerrar menú al hacer clic en enlace en dispositivos móviles
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            const navbarCollapse = document.getElementById('navbarNav');
+            if (navbarCollapse.classList.contains('show')) {
+                new bootstrap.Collapse(navbarCollapse).toggle();
+            }
+        });
+    });
+    
+    // Scroll suave para navegación
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Animaciones al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate__fadeInUp');
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.animate__animated').forEach(element => {
+        observer.observe(element);
+    });
+</script>
+</body>
+</html>
